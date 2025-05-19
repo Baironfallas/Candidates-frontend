@@ -17,3 +17,4 @@ export type RegisterUser = {
 export type RegisterResponse = {
   message: string;
 };
+

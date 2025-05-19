@@ -1,3 +1,4 @@
+// src/components/auth/LoginForm.tsx
 import { useForm } from "@tanstack/react-form";
 import { useLogin } from "./useLogin";
 import { useNavigate } from "@tanstack/react-router";
@@ -14,6 +15,7 @@ export function LoginForm() {
     onSubmit: async ({ value }) => {
       try {
         await login.mutateAsync(value);
+        navigate({ to: "/app/profile" }); // ✅ Redirección después de login
       } catch (err) {
         if (err instanceof Error) {
           alert(err.message);
@@ -91,7 +93,7 @@ export function LoginForm() {
               <span className="text-gray-600 mr-1">Don't have an account?</span>
               <button
                 type="button"
-                onClick={() => navigate({ to: "/register" })} // 👈 redirecciona
+                onClick={() => navigate({ to: "/register" })}
                 className="border border-pink-500 text-pink-500 px-3 py-1 rounded-lg hover:bg-pink-50 transition"
               >
                 REGISTER
@@ -100,7 +102,7 @@ export function LoginForm() {
           </form>
         </div>
 
-        {/* Branding */}
+        {/* Branding visual */}
         <div className="hidden md:flex w-1/2 bg-gradient-to-br from-orange-400 to-pink-600 text-white p-6 sm:p-8 flex-col justify-center rounded-l-none rounded-r-2xl">
           <h2 className="text-xl sm:text-2xl font-bold mb-3">
             We are more than just a company
