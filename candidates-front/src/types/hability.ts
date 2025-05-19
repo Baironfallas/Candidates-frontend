@@ -1,4 +1,5 @@
-export type hability =  {
-  HabilityId: number,
-  Name: string
-}
+// src/types/hability.ts
+export type hability = {
+  habilityId: number;
+  name: string;
+};
