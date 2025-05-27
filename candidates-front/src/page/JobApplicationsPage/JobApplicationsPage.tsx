@@ -1,10 +1,73 @@
-// src/page/JobApplicationsPage/JobApplicationsPage.tsx
 import { useUserFromToken } from "../profile/useUserFromToken";
 import { useUserJobOffers } from "../../hooks/useUserJobOffers";
+import {
+  useReactTable,
+  getCoreRowModel,
+  flexRender,
+  type ColumnDef,
+} from "@tanstack/react-table";
+import { useMemo } from "react";
+import type { ReactNode } from "react";
+
+interface JobOfferTableRow {
+  jobOfferId: number;
+  position: string;
+  description: string;
+  companyName: string;
+  abilities: string[];
+}
 
 export default function JobApplicationsPage() {
   const user = useUserFromToken();
   const { data, isLoading, isError } = useUserJobOffers(user?.userId ?? 0);
+
+  const columns: ColumnDef<JobOfferTableRow>[] = useMemo(
+    () => [
+      {
+        header: "Empresa",
+        accessorKey: "companyName",
+        cell: (info): ReactNode => (
+          <span className="font-bold text-pink-600 uppercase">
+            {String(info.getValue())}
+          </span>
+        ),
+      },
+      {
+        header: "Puesto",
+        accessorKey: "position",
+      },
+      {
+        header: "Descripción",
+        accessorKey: "description",
+      },
+      {
+        header: "Habilidades",
+        accessorKey: "abilities",
+        cell: (info): ReactNode => {
+          const skills = info.getValue() as string[];
+          return (
+            <div className="flex flex-wrap gap-2">
+              {skills.map((skill, idx) => (
+                <span
+                  key={idx}
+                  className="px-2 py-1 text-xs border border-pink-500 text-pink-600 rounded-full bg-pink-50"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          );
+        },
+      },
+    ],
+    []
+  );
+
+  const table = useReactTable({
+    data: data ?? [],
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
 
   if (!user) return <p className="text-center text-red-500">No autorizado</p>;
   if (isLoading)
@@ -15,39 +78,37 @@ export default function JobApplicationsPage() {
     );
 
   return (
-    <div className="p-6 flex flex-wrap justify-center gap-6">
-      {data?.map((job) => (
-        <div
-          key={job.jobOfferId}
-          className="bg-white rounded-2xl shadow-lg p-6 max-w-xs w-full border border-gray-200 hover:shadow-2xl transition duration-300"
-        >
-          <h2 className="text-lg font-bold text-pink-600 mb-1 uppercase tracking-wide">
-            {job.companyName}
-          </h2>
-
-          <p className="text-sm text-gray-700">
-            <span className="font-semibold text-gray-900">Puesto:</span>{" "}
-            {job.position}
-          </p>
-
-          <p className="text-sm text-gray-700 mb-2">
-            <span className="font-semibold text-gray-900">Descripción:</span>{" "}
-            {job.description}
-          </p>
-
-          <p className="text-sm text-gray-800 font-medium mb-1">Habilidades:</p>
-          <div className="flex flex-wrap gap-2">
-            {job.abilities.map((skill, idx) => (
-              <span
-                key={idx}
-                className="px-3 py-1 text-sm rounded-full border border-pink-500 text-pink-600 hover:bg-pink-50 transition"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
+    <div className="p-6 overflow-x-auto">
+      <table className="min-w-full bg-white border border-gray-200 rounded-lg shadow-md">
+        <thead className="bg-gradient-to-r from-orange-500 to-pink-600 text-white">
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <th
+                  key={header.id}
+                  className="px-4 py-2 text-left text-sm font-semibold"
+                >
+                  {flexRender(
+                    header.column.columnDef.header,
+                    header.getContext()
+                  )}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {table.getRowModel().rows.map((row) => (
+            <tr key={row.id} className="hover:bg-gray-100">
+              {row.getVisibleCells().map((cell) => (
+                <td key={cell.id} className="px-4 py-2 border-t">
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
