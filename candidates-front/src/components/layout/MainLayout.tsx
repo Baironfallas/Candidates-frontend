@@ -1,4 +1,3 @@
-// src/components/layout/MainLayout.tsx
 import { Outlet, Navigate } from "@tanstack/react-router";
 import Header from "./Header";
 import { useUserFromToken } from "../../page/profile/useUserFromToken";

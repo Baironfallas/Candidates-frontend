@@ -1,4 +1,3 @@
-// src/types/userJobOffer.ts
 export type UserJobOffer = {
   jobOfferId: number;
   companyName: string;
