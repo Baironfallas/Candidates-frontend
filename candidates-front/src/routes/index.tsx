@@ -1,4 +1,3 @@
-// src/routes/index.ts
 import { createRootRoute, createRoute } from "@tanstack/react-router";
 
 import { LoginForm } from "../components/auth/LoginForm";

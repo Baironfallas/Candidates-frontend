@@ -1,19 +1,11 @@
-// src/page/jobs/JobsPage.tsx
 import { useUserFromToken } from "../profile/useUserFromToken";
-import { useQuery } from "@tanstack/react-query";
-import { jobOfferService } from "../../services/jobOfferService";
-import type { JobOffer } from "../../types/jobOffer";
 import { usePostulate } from "../../hooks/usePostulate";
+import { useMatchingJobOffers } from "../../hooks/useJobOffers";
 
 export default function JobsPage() {
   const user = useUserFromToken();
   const postulate = usePostulate();
-
-  const { data, isLoading, isError } = useQuery<JobOffer[]>({
-    queryKey: ["jobOffers", user?.userId],
-    queryFn: () => jobOfferService.getMatchingByUser(user!.userId),
-    enabled: !!user,
-  });
+  const { data, isLoading, isError } = useMatchingJobOffers(user?.userId ?? 0);
 
   if (!user) return <p className="text-red-600">No autorizado</p>;
   if (isLoading) return <p>Cargando ofertas...</p>;

@@ -6,12 +6,14 @@ import { useUserSelectedSkills } from "../../hooks/useUserSelectedSkills";
 
 export default function CardHabilities() {
   const user = useUserFromToken();
+
   const { data: allHabilities, isLoading, isError } = useHabilities();
-  const { data: selectedFromApi } = useUserSelectedSkills(user?.userId ?? 0);
+  const { data: selectedFromApi, refetch } = useUserSelectedSkills(
+    user?.userId ?? 0
+  );
   const { addSkill, removeSkill } = useToggleUserSkill();
   const [selected, setSelected] = useState<number[]>([]);
 
-  // 👉 Al cargar las habilidades seleccionadas desde la API
   useEffect(() => {
     if (selectedFromApi) {
       setSelected(selectedFromApi);
@@ -26,11 +28,23 @@ export default function CardHabilities() {
     const isSelected = selected.includes(skillId);
 
     if (isSelected) {
-      removeSkill.mutate({ candidateId: user.userId, skillId });
-      setSelected((prev) => prev.filter((id) => id !== skillId));
+      removeSkill.mutate(
+        { candidateId: user.userId, skillId },
+        {
+          onSuccess: () => {
+            refetch();
+          },
+        }
+      );
     } else {
-      addSkill.mutate({ candidateId: user.userId, skillId });
-      setSelected((prev) => [...prev, skillId]);
+      addSkill.mutate(
+        { candidateId: user.userId, skillId },
+        {
+          onSuccess: () => {
+            refetch();
+          },
+        }
+      );
     }
   };
 
@@ -42,6 +56,7 @@ export default function CardHabilities() {
       <div className="flex flex-wrap gap-2 justify-center">
         {allHabilities?.map((hab) => {
           const isActive = selected.includes(hab.habilityId);
+
           return (
             <button
               key={hab.habilityId}

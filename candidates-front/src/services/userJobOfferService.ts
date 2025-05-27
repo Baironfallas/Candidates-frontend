@@ -1,4 +1,4 @@
-// src/services/userJobOfferService.ts
+
 import api from "../api/apiConfig";
 import type { UserJobOffer } from "../types/UserJobOffer";
 

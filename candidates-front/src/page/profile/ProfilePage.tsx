@@ -6,9 +6,7 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col md:flex-row gap-6 px-4 py-8 items-center md:items-start">
-      {/* Sección izquierda: Información del usuario */}
       <div className="w-full md:w-2/3 bg-white p-6 rounded-xl shadow-md flex flex-col items-center text-center space-y-4">
-        {/* Imagen de perfil */}
         <img
           src="/avatarZorro.jpg"
           alt="Foto de perfil"
@@ -40,7 +38,6 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      {/* Sección derecha: Habilidades */}
       <div className="w-full md:w-1/3 flex justify-center">
         <CardHabilities />
       </div>

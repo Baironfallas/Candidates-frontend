@@ -1,4 +1,3 @@
-// src/components/auth/LoginForm.tsx
 import { useForm } from "@tanstack/react-form";
 import { useLogin } from "./useLogin";
 import { useNavigate } from "@tanstack/react-router";
@@ -15,7 +14,7 @@ export function LoginForm() {
     onSubmit: async ({ value }) => {
       try {
         await login.mutateAsync(value);
-        navigate({ to: "/app/profile" }); // ✅ Redirección después de login
+        navigate({ to: "/app/profile" });
       } catch (err) {
         if (err instanceof Error) {
           alert(err.message);

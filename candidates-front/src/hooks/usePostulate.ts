@@ -1,4 +1,3 @@
-// src/hooks/usePostulate.ts
 import { useMutation } from "@tanstack/react-query";
 
 import { toast } from "react-toastify";

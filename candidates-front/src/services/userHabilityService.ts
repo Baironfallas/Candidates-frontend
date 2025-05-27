@@ -15,6 +15,6 @@ export const userHabilityService = {
     const response = await api.get<{ skillId: number; name: string }[]>(
       `/UserSkills/${userId}/skills`
     );
-    return response.data.map((skill) => skill.skillId); // ✅ Extraemos solo los IDs
+    return response.data.map((skill) => skill.skillId); 
   },
 };

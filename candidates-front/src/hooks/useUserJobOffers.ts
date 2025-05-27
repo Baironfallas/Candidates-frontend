@@ -1,4 +1,3 @@
-// src/hooks/useUserJobOffers.ts
 import { useQuery } from "@tanstack/react-query";
 import { userJobOfferService } from "../services/userJobOfferService";
 

@@ -1,8 +1,7 @@
-import { jwtDecode } from "jwt-decode"; // ✅ Correcto
-
+import { jwtDecode } from "jwt-decode"; 
 
 type DecodedToken = {
-  userId: string; // <- debe ser string porque así viene del JWT
+  userId: string; 
   name: string;
   surname: string;
   email: string;
@@ -15,7 +14,7 @@ export function useUserFromToken() {
   try {
     const decoded = jwtDecode<DecodedToken>(token);
     return {
-      userId: Number(decoded.userId), // 🔧 conversión correcta aquí
+      userId: Number(decoded.userId),
       name: decoded.name,
       surname: decoded.surname,
       email: decoded.email,

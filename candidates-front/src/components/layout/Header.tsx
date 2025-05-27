@@ -23,6 +23,7 @@ export default function Header() {
   );
 }
 
+//componentes reutilizable
 function NavButton({ to, text }: { to: string; text: string }) {
   return (
     <Link
