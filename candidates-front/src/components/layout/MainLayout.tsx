@@ -5,7 +5,6 @@ import { useUserFromToken } from "../../page/profile/useUserFromToken";
 export default function MainLayout() {
   const user = useUserFromToken();
 
-  // Redirige si no hay token válido
   if (!user) {
     return <Navigate to="/" />;
   }

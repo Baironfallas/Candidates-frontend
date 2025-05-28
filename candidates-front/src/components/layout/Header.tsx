@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 export default function Header() {
   return (
     <header className="bg-gradient-to-r from-orange-500 to-pink-600 text-white px-6 py-4 shadow flex items-center justify-between">
-      {/* Branding: logo + nombre */}
       <div className="flex items-center gap-3">
         <img
           src="/zorroLogo.jpg"
@@ -13,7 +12,6 @@ export default function Header() {
         <span className="text-xl font-bold">Lotus</span>
       </div>
 
-      {/* Botones de navegación */}
       <nav className="flex gap-4 flex-wrap justify-center">
         <NavButton to="/app/profile" text="Mi perfil" />
         <NavButton to="/app/jobs" text="Ver Ofertas" />
@@ -23,7 +21,6 @@ export default function Header() {
   );
 }
 
-//componentes reutilizable
 function NavButton({ to, text }: { to: string; text: string }) {
   return (
     <Link

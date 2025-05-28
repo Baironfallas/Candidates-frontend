@@ -8,10 +8,8 @@ import JobApplicationsPage from "../page/JobApplicationsPage/JobApplicationsPage
 import ProfilePage from "../page/profile/ProfilePage";
 import JobsPage from "../page/job/JobsPage";
 
-// 1. Ruta raíz
 export const rootRoute = createRootRoute();
 
-// 2. Rutas públicas
 const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
@@ -24,14 +22,12 @@ const registerRoute = createRoute({
   component: RegisterForm,
 });
 
-// 3. Ruta padre privada con layout
 const privateLayoutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/app",
   component: MainLayout,
 });
 
-// 4. Rutas privadas hijas
 const profileRoute = createRoute({
   getParentRoute: () => privateLayoutRoute,
   path: "/profile",
@@ -50,7 +46,6 @@ const applicationsRoute = createRoute({
   component: JobApplicationsPage,
 });
 
-// 5. Exportar árbol de rutas
 export const routeTree = rootRoute.addChildren([
   loginRoute,
   registerRoute,

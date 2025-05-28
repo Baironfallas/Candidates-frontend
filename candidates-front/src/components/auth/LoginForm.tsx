@@ -101,7 +101,6 @@ export function LoginForm() {
           </form>
         </div>
 
-        {/* Branding visual */}
         <div className="hidden md:flex w-1/2 bg-gradient-to-br from-orange-400 to-pink-600 text-white p-6 sm:p-8 flex-col justify-center rounded-l-none rounded-r-2xl">
           <h2 className="text-xl sm:text-2xl font-bold mb-3">
             We are more than just a company
