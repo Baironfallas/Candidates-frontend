@@ -5,6 +5,7 @@ import { useSkills } from "../hooks/useSkills";
 import { useLanguage } from "../i18n/LanguageContext";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
+import { Stat } from "../components/ui/Stat";
 import { Input, Select, Textarea } from "../components/ui/Field";
 import { BriefcaseIcon, BuildingIcon, SparklesIcon } from "../components/ui/Icons";
 import { PageHeader } from "../components/ui/PageHeader";
@@ -37,13 +38,13 @@ export default function AdminPage() {
     <>
       <PageHeader title={t.adminTitle} subtitle={t.adminSubtitle} />
 
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
+      <div className="mb-8 grid grid-cols-3 gap-3 sm:gap-4">
         <Stat icon={<BuildingIcon />} label={t.companiesTitle} value={companies?.length} />
         <Stat icon={<BriefcaseIcon />} label={t.jobOffersTitle} value={offers?.length} />
         <Stat icon={<SparklesIcon />} label={t.skillsLabel} value={skills?.length} />
       </div>
 
-      <div role="tablist" className="mb-6 flex gap-1 border-b border-slate-200 dark:border-slate-800">
+      <div role="tablist" className="mb-6 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-200 dark:border-slate-800">
         {tabs.map((item) => {
           const isActive = tab === item.id;
           return (
@@ -53,7 +54,7 @@ export default function AdminPage() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setTab(item.id)}
-              className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
+              className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition ${
                 isActive
                   ? "border-pink-600 text-pink-600 dark:border-pink-400 dark:text-pink-400"
                   : "border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
@@ -79,31 +80,17 @@ export default function AdminPage() {
   );
 }
 
-function Stat({ icon, label, value }: { icon: ReactNode; label: string; value?: number }) {
-  return (
-    <Card className="flex items-center gap-4 p-5">
-      <div className="rounded-xl bg-gradient-to-br from-orange-500/15 to-pink-600/15 p-3 text-pink-600 dark:text-pink-400">
-        {icon}
-      </div>
-      <div>
-        <p className="text-2xl font-bold">{value ?? "–"}</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
-      </div>
-    </Card>
-  );
-}
-
 const th = "px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
 const td = "px-5 py-4 align-top";
 
-function TableCard({ head, children }: { head: string[]; children: ReactNode }) {
+function TableCard({ head, children }: { head: { label: string; className?: string }[]; children: ReactNode }) {
   return (
     <Card className="overflow-x-auto">
       <table className="min-w-full text-sm">
         <thead className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/50">
           <tr>
-            {head.map((label) => (
-              <th key={label} className={th}>
+            {head.map(({ label, className = "" }) => (
+              <th key={label} className={`${th} ${className}`}>
                 {label}
               </th>
             ))}
@@ -336,7 +323,13 @@ function CompanyTable() {
   if (!data?.length) return <Card className="p-6 text-sm text-slate-500">{t.companiesEmpty}</Card>;
 
   return (
-    <TableCard head={[t.companyColumn, t.website, t.jobOffersTitle]}>
+    <TableCard
+      head={[
+        { label: t.companyColumn },
+        { label: t.website, className: "hidden sm:table-cell" },
+        { label: t.jobOffersTitle },
+      ]}
+    >
       {data.map((company) => (
         <tr key={company.companyId} className="transition hover:bg-slate-50 dark:hover:bg-slate-800/40">
           <td className={td}>
@@ -350,7 +343,7 @@ function CompanyTable() {
               </div>
             </div>
           </td>
-          <td className={td}>
+          <td className={`${td} hidden sm:table-cell`}>
             <a
               href={company.website}
               target="_blank"
@@ -378,15 +371,22 @@ function JobOfferTable() {
   if (!data?.length) return <Card className="p-6 text-sm text-slate-500">{t.jobOffersEmpty}</Card>;
 
   return (
-    <TableCard head={[t.positionLabel, t.skillsLabel]}>
+    <TableCard
+      head={[{ label: t.positionLabel }, { label: t.skillsLabel, className: "hidden sm:table-cell" }]}
+    >
       {data.map((offer) => (
         <tr key={offer.jobOfferId} className="transition hover:bg-slate-50 dark:hover:bg-slate-800/40">
           <td className={td}>
             <p className="font-semibold">{offer.position}</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">{offer.companyName}</p>
             <p className="mt-1 line-clamp-2 max-w-md text-slate-600 dark:text-slate-300">{offer.description}</p>
+            <div className="mt-2 flex flex-wrap gap-1.5 sm:hidden">
+              {offer.skills.map((skill) => (
+                <SkillChip key={skill} name={skill} />
+              ))}
+            </div>
           </td>
-          <td className={td}>
+          <td className={`${td} hidden sm:table-cell`}>
             <div className="flex flex-wrap gap-1.5">
               {offer.skills.map((skill) => (
                 <SkillChip key={skill} name={skill} />
