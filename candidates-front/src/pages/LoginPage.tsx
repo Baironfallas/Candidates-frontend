@@ -1,9 +1,11 @@
 import { useForm } from "@tanstack/react-form";
-import { useLogin } from "../hooks/useAuth";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "react-toastify";
+import { useLogin } from "../hooks/useAuth";
 import { useLanguage } from "../i18n/LanguageContext";
-import LanguageSwitcher from "../components/layout/LanguageSwitcher";
+import AuthLayout from "../components/layout/AuthLayout";
+import { Button } from "../components/ui/Button";
+import { Input } from "../components/ui/Field";
 
 export default function LoginPage() {
   const login = useLogin();
@@ -26,90 +28,59 @@ export default function LoginPage() {
   });
 
   return (
-    <div className="relative min-h-screen bg-gray-100 flex items-center justify-center px-4">
-      <LanguageSwitcher className="absolute top-4 right-4 bg-white border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-600" />
-
-      <div className="flex w-full max-w-3xl rounded-2xl shadow-md overflow-hidden bg-white">
-        <div className="w-full md:w-1/2 p-6 sm:p-8">
-          <div className="flex flex-col items-center">
-            <img
-              src="/zorroLogo.jpg"
-              alt={t.logoAlt}
-              className="w-24 h-24 object-contain mb-3 rounded-full"
+    <AuthLayout
+      title={t.loginTitle}
+      subtitle={t.loginSubtitle}
+      panelTitle={t.loginPanelTitle}
+      panelText={t.loginPanelText}
+    >
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          form.handleSubmit();
+        }}
+        className="space-y-4"
+      >
+        <form.Field name="email">
+          {(field) => (
+            <Input
+              label={t.emailPlaceholder}
+              type="email"
+              required
+              autoComplete="email"
+              placeholder={t.emailExample}
+              value={field.state.value}
+              onChange={(e) => field.handleChange(e.target.value)}
+              onBlur={field.handleBlur}
             />
-            <h2 className="text-xl font-semibold text-gray-800 mb-1 text-center">
-              {t.loginTitle}
-            </h2>
-            <p className="text-gray-500 text-sm text-center mb-4">
-              {t.loginSubtitle}
-            </p>
-          </div>
+          )}
+        </form.Field>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              form.handleSubmit();
-            }}
-            className="space-y-4"
-          >
-            <form.Field name="email">
-              {(field) => (
-                <input
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder={t.emailPlaceholder}
-                  value={field.state.value}
-                  onChange={(e) => field.handleChange(e.target.value)}
-                  onBlur={field.handleBlur}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
-                />
-              )}
-            </form.Field>
+        <form.Field name="password">
+          {(field) => (
+            <Input
+              label={t.passwordPlaceholder}
+              type="password"
+              required
+              autoComplete="current-password"
+              value={field.state.value}
+              onChange={(e) => field.handleChange(e.target.value)}
+              onBlur={field.handleBlur}
+            />
+          )}
+        </form.Field>
 
-            <form.Field name="password">
-              {(field) => (
-                <input
-                  type="password"
-                  required
-                  autoComplete="current-password"
-                  placeholder={t.passwordPlaceholder}
-                  value={field.state.value}
-                  onChange={(e) => field.handleChange(e.target.value)}
-                  onBlur={field.handleBlur}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
-                />
-              )}
-            </form.Field>
+        <Button type="submit" disabled={login.isPending} className="w-full py-2.5">
+          {login.isPending ? t.loggingIn : t.loginButton}
+        </Button>
+      </form>
 
-            <button
-              type="submit"
-              disabled={login.isPending}
-              className="w-full py-2 text-sm font-bold text-white rounded-lg bg-gradient-to-r from-orange-400 to-pink-600 hover:opacity-90 transition disabled:opacity-50"
-            >
-              {login.isPending ? t.loggingIn : t.loginButton}
-            </button>
-
-            <div className="text-center mt-2 text-sm">
-              <span className="text-gray-600 mr-1">{t.noAccount}</span>
-              <button
-                type="button"
-                onClick={() => navigate({ to: "/register" })}
-                className="border border-pink-500 text-pink-500 px-3 py-1 rounded-lg hover:bg-pink-50 transition"
-              >
-                {t.registerButton}
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div className="hidden md:flex w-1/2 bg-gradient-to-br from-orange-400 to-pink-600 text-white p-6 sm:p-8 flex-col justify-center rounded-l-none rounded-r-2xl">
-          <h2 className="text-xl sm:text-2xl font-bold mb-3">
-            {t.loginPanelTitle}
-          </h2>
-          <p className="text-sm leading-relaxed">{t.loginPanelText}</p>
-        </div>
-      </div>
-    </div>
+      <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+        {t.noAccount}{" "}
+        <Link to="/register" className="font-semibold text-pink-600 hover:underline dark:text-pink-400">
+          {t.registerLink}
+        </Link>
+      </p>
+    </AuthLayout>
   );
 }

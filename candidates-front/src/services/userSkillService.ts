@@ -2,9 +2,9 @@ import api from "../api/apiConfig";
 import type { Skill } from "../types/skill";
 
 export const userSkillService = {
-  getMine: async (): Promise<number[]> => {
+  getMine: async (): Promise<Skill[]> => {
     const response = await api.get<Skill[]>("/UserSkills");
-    return response.data.map((skill) => skill.skillId);
+    return response.data;
   },
 
   add: async (skillId: number) => {
