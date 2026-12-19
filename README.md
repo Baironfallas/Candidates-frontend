@@ -8,7 +8,7 @@ Web client for a job platform: candidates register, pick their skills, browse th
 
 It consumes the **[Candidates API](https://github.com/Baironfallas/Candidates-backend)** (.NET 8, SQL Server, JWT).
 
-![Job offers](docs/screenshots/jobs-dark.jpg)
+![Job offers](docs/screenshots/jobs-dark.png)
 
 ## Features
 
@@ -54,15 +54,15 @@ Data flows **page → hook → service → API**. Pages never call Axios directl
 
 | Login | Profile |
 | --- | --- |
-| ![Login](docs/screenshots/login.jpg) | ![Profile](docs/screenshots/profile.jpg) |
+| ![Login](docs/screenshots/login.png) | ![Profile](docs/screenshots/profile.png) |
 
 | Applications | Admin panel |
 | --- | --- |
-| ![Applications](docs/screenshots/applications.jpg) | ![Admin panel](docs/screenshots/admin.jpg) |
+| ![Applications](docs/screenshots/applications.png) | ![Admin panel](docs/screenshots/admin.png) |
 
-| Light mode |
-| --- |
-| ![Light mode](docs/screenshots/jobs-light.jpg) |
+| Light mode | Mobile |
+| --- | --- |
+| ![Light mode](docs/screenshots/jobs-light.png) | <img src="docs/screenshots/mobile.png" alt="Mobile" width="260"> |
 
 ## Getting started
 
