@@ -2,10 +2,13 @@ import { useForm } from "@tanstack/react-form";
 import { useLogin } from "../hooks/useAuth";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "react-toastify";
+import { useLanguage } from "../i18n/LanguageContext";
+import LanguageSwitcher from "../components/layout/LanguageSwitcher";
 
 export default function LoginPage() {
   const login = useLogin();
   const navigate = useNavigate();
+  const { t, apiError } = useLanguage();
 
   const form = useForm({
     defaultValues: {
@@ -17,26 +20,28 @@ export default function LoginPage() {
         await login.mutateAsync(value);
         navigate({ to: "/app/profile" });
       } catch (err) {
-        toast.error(err instanceof Error ? err.message : "Ocurrió un error desconocido");
+        toast.error(apiError(err, t.loginError));
       }
     },
   });
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+    <div className="relative min-h-screen bg-gray-100 flex items-center justify-center px-4">
+      <LanguageSwitcher className="absolute top-4 right-4 bg-white border-gray-300 text-gray-700 hover:border-pink-500 hover:text-pink-600" />
+
       <div className="flex w-full max-w-3xl rounded-2xl shadow-md overflow-hidden bg-white">
         <div className="w-full md:w-1/2 p-6 sm:p-8">
           <div className="flex flex-col items-center">
             <img
               src="/zorroLogo.jpg"
-              alt="Lotus logo"
+              alt={t.logoAlt}
               className="w-24 h-24 object-contain mb-3 rounded-full"
             />
             <h2 className="text-xl font-semibold text-gray-800 mb-1 text-center">
-              We are The Lotus Team
+              {t.loginTitle}
             </h2>
             <p className="text-gray-500 text-sm text-center mb-4">
-              Please login to your account
+              {t.loginSubtitle}
             </p>
           </div>
 
@@ -53,7 +58,7 @@ export default function LoginPage() {
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="Email"
+                  placeholder={t.emailPlaceholder}
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
                   onBlur={field.handleBlur}
@@ -68,7 +73,7 @@ export default function LoginPage() {
                   type="password"
                   required
                   autoComplete="current-password"
-                  placeholder="Password"
+                  placeholder={t.passwordPlaceholder}
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
                   onBlur={field.handleBlur}
@@ -82,17 +87,17 @@ export default function LoginPage() {
               disabled={login.isPending}
               className="w-full py-2 text-sm font-bold text-white rounded-lg bg-gradient-to-r from-orange-400 to-pink-600 hover:opacity-90 transition disabled:opacity-50"
             >
-              {login.isPending ? "Ingresando..." : "LOG IN"}
+              {login.isPending ? t.loggingIn : t.loginButton}
             </button>
 
             <div className="text-center mt-2 text-sm">
-              <span className="text-gray-600 mr-1">Don't have an account?</span>
+              <span className="text-gray-600 mr-1">{t.noAccount}</span>
               <button
                 type="button"
                 onClick={() => navigate({ to: "/register" })}
                 className="border border-pink-500 text-pink-500 px-3 py-1 rounded-lg hover:bg-pink-50 transition"
               >
-                REGISTER
+                {t.registerButton}
               </button>
             </div>
           </form>
@@ -100,13 +105,9 @@ export default function LoginPage() {
 
         <div className="hidden md:flex w-1/2 bg-gradient-to-br from-orange-400 to-pink-600 text-white p-6 sm:p-8 flex-col justify-center rounded-l-none rounded-r-2xl">
           <h2 className="text-xl sm:text-2xl font-bold mb-3">
-            We are more than just a company
+            {t.loginPanelTitle}
           </h2>
-          <p className="text-sm leading-relaxed">
-            Join a platform where your skills meet real opportunities. At Lotus,
-            we help you connect with companies looking for your unique talent.
-            Start your journey today.
-          </p>
+          <p className="text-sm leading-relaxed">{t.loginPanelText}</p>
         </div>
       </div>
     </div>

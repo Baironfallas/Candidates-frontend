@@ -8,15 +8,17 @@ import {
 import { useMemo } from "react";
 import type { ReactNode } from "react";
 import type { JobOffer } from "../types/jobOffer";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export default function JobApplicationsPage() {
   const { data, isLoading, isError } = useMyApplications();
   const { mutate: withdraw, isPending: isWithdrawing } = useWithdraw();
+  const { t } = useLanguage();
 
   const columns: ColumnDef<JobOffer>[] = useMemo(
     () => [
       {
-        header: "Empresa",
+        header: t.companyColumn,
         accessorKey: "companyName",
         cell: (info): ReactNode => (
           <span className="font-bold text-pink-600 uppercase">
@@ -25,15 +27,15 @@ export default function JobApplicationsPage() {
         ),
       },
       {
-        header: "Puesto",
+        header: t.positionLabel,
         accessorKey: "position",
       },
       {
-        header: "Descripción",
+        header: t.descriptionLabel,
         accessorKey: "description",
       },
       {
-        header: "Habilidades",
+        header: t.skillsLabel,
         accessorKey: "skills",
         cell: (info): ReactNode => {
           const skills = info.getValue() as string[];
@@ -60,12 +62,12 @@ export default function JobApplicationsPage() {
             disabled={isWithdrawing}
             className="text-sm text-red-600 border border-red-500 px-3 py-1 rounded-lg hover:bg-red-50 transition disabled:opacity-50"
           >
-            Retirar
+            {t.withdraw}
           </button>
         ),
       },
     ],
-    [withdraw, isWithdrawing]
+    [withdraw, isWithdrawing, t]
   );
 
   const table = useReactTable({
@@ -75,15 +77,15 @@ export default function JobApplicationsPage() {
   });
 
   if (isLoading)
-    return <p className="text-center">Cargando postulaciones...</p>;
+    return <p className="text-center">{t.applicationsLoading}</p>;
   if (isError)
     return (
-      <p className="text-center text-red-500">Error al cargar postulaciones</p>
+      <p className="text-center text-red-500">{t.applicationsError}</p>
     );
   if (!data?.length)
     return (
       <p className="text-center text-gray-600">
-        Todavía no te has postulado a ninguna oferta.
+        {t.applicationsEmpty}
       </p>
     );
 

@@ -1,4 +1,5 @@
 import type { JobOffer } from "../../types/jobOffer";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 type JobCardProps = {
   offer: JobOffer;
@@ -7,6 +8,8 @@ type JobCardProps = {
 };
 
 export function JobCard({ offer, onApply, isApplying }: JobCardProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 max-w-sm w-full flex flex-col gap-4 hover:shadow-lg transition duration-300">
       <div className="space-y-2 text-gray-800">
@@ -14,18 +17,18 @@ export function JobCard({ offer, onApply, isApplying }: JobCardProps) {
           {offer.companyName}
         </h2>
         <p>
-          <span className="font-bold">Puesto:</span>{" "}
+          <span className="font-bold">{t.positionLabel}:</span>{" "}
           <span className="text-gray-700">{offer.position}</span>
         </p>
         <p>
-          <span className="font-bold">Descripción:</span>{" "}
+          <span className="font-bold">{t.descriptionLabel}:</span>{" "}
           <span className="text-gray-700">{offer.description}</span>
         </p>
       </div>
 
       {offer.skills.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold text-gray-800">Habilidades:</span>
+          <span className="font-semibold text-gray-800">{t.skillsLabel}:</span>
           {offer.skills.map((skill) => (
             <span
               key={skill}
@@ -43,7 +46,7 @@ export function JobCard({ offer, onApply, isApplying }: JobCardProps) {
           disabled={isApplying}
           className="px-6 py-2 bg-gradient-to-r from-orange-500 to-pink-600 text-white rounded-lg shadow hover:opacity-90 transition text-sm font-semibold disabled:opacity-50"
         >
-          {isApplying ? "Aplicando..." : "Aplicar"}
+          {isApplying ? t.applying : t.apply}
         </button>
       </div>
     </div>

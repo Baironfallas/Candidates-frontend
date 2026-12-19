@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { getErrorMessage } from "../api/apiConfig";
+import { useLanguage } from "../i18n/LanguageContext";
 import { userJobOfferService } from "../services/userJobOfferService";
 
 export function useMatchingJobOffers() {
@@ -19,30 +19,32 @@ export function useMyApplications() {
 
 export function useApply() {
   const queryClient = useQueryClient();
+  const { t, apiError } = useLanguage();
 
   return useMutation({
     mutationFn: userJobOfferService.apply,
     onSuccess: () => {
-      toast.success("¡Te has postulado con éxito!");
+      toast.success(t.applySuccess);
       queryClient.invalidateQueries({ queryKey: ["applications"] });
     },
     onError: (error) => {
-      toast.error(getErrorMessage(error, "Ocurrió un error al postularte."));
+      toast.error(apiError(error, t.applyError));
     },
   });
 }
 
 export function useWithdraw() {
   const queryClient = useQueryClient();
+  const { t, apiError } = useLanguage();
 
   return useMutation({
     mutationFn: userJobOfferService.withdraw,
     onSuccess: () => {
-      toast.success("Postulación retirada.");
+      toast.success(t.withdrawSuccess);
       queryClient.invalidateQueries({ queryKey: ["applications"] });
     },
     onError: (error) => {
-      toast.error(getErrorMessage(error, "No se pudo retirar la postulación."));
+      toast.error(apiError(error, t.withdrawError));
     },
   });
 }

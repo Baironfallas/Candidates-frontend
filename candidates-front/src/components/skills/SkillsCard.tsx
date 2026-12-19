@@ -1,14 +1,16 @@
 import { useMySkills, useSkills } from "../../hooks/useSkills";
 import { useToggleUserSkill } from "../../hooks/useToggleUserSkill";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 export default function SkillsCard() {
   const { data: allSkills, isLoading, isError } = useSkills();
   const { data: selected = [] } = useMySkills();
   const { addSkill, removeSkill } = useToggleUserSkill();
+  const { t } = useLanguage();
   const isSaving = addSkill.isPending || removeSkill.isPending;
 
-  if (isLoading) return <div>Cargando habilidades...</div>;
-  if (isError) return <div>Error al cargar habilidades</div>;
+  if (isLoading) return <div>{t.skillsLoading}</div>;
+  if (isError) return <div>{t.skillsError}</div>;
 
   const toggleSkill = (skillId: number) => {
     if (selected.includes(skillId)) {
@@ -21,7 +23,7 @@ export default function SkillsCard() {
   return (
     <div className="bg-white rounded-2xl p-5 w-full max-w-[300px] shadow-md border border-gray-200">
       <h3 className="text-center text-xl font-semibold text-gray-800 mb-3">
-        Habilidades
+        {t.skillsTitle}
       </h3>
       <div className="flex flex-wrap gap-2 justify-center">
         {allSkills?.map((skill) => {

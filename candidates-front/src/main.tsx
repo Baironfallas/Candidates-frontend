@@ -8,6 +8,7 @@ import { routeTree } from "./routes";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 
 const router = createRouter({ routeTree });
 
@@ -21,9 +22,11 @@ const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      <ToastContainer position="top-center" autoClose={3000} />
-    </QueryClientProvider>
+    <LanguageProvider>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <ToastContainer position="top-center" autoClose={3000} />
+      </QueryClientProvider>
+    </LanguageProvider>
   </React.StrictMode>
 );
