@@ -1,0 +1,20 @@
+import { Outlet, Navigate } from "@tanstack/react-router";
+import Header from "./Header";
+import { useUserFromToken } from "../../hooks/useUserFromToken";
+
+export default function MainLayout() {
+  const user = useUserFromToken();
+
+  if (!user) {
+    return <Navigate to="/" />;
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <Header />
+      <main className="p-4">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
