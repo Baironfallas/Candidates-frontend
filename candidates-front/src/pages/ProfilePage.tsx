@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
 import SkillsCard from "../components/skills/SkillsCard";
 import { Card } from "../components/ui/Card";
+import { Stat } from "../components/ui/Stat";
 import { BriefcaseIcon, ClipboardIcon, SparklesIcon } from "../components/ui/Icons";
 import { useMySkills } from "../hooks/useSkills";
 import { useMatchingJobOffers, useMyApplications } from "../hooks/useJobOffers";
@@ -40,7 +40,7 @@ export default function ProfilePage() {
         </div>
       </Card>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-3 sm:gap-4">
         <Stat icon={<SparklesIcon />} label={t.statSkills} value={skills?.length} />
         <Stat icon={<BriefcaseIcon />} label={t.statMatching} value={matching?.length} />
         <Stat icon={<ClipboardIcon />} label={t.statApplications} value={applications?.length} />
@@ -48,19 +48,5 @@ export default function ProfilePage() {
 
       <SkillsCard />
     </div>
-  );
-}
-
-function Stat({ icon, label, value }: { icon: ReactNode; label: string; value?: number }) {
-  return (
-    <Card className="flex items-center gap-4 p-5">
-      <div className="rounded-xl bg-gradient-to-br from-orange-500/15 to-pink-600/15 p-3 text-pink-600 dark:text-pink-400">
-        {icon}
-      </div>
-      <div>
-        <p className="text-2xl font-bold">{value ?? "–"}</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
-      </div>
-    </Card>
   );
 }

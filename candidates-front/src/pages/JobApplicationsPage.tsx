@@ -100,7 +100,36 @@ export default function JobApplicationsPage() {
       )}
 
       {!!data?.length && (
-        <Card className="overflow-x-auto">
+        <ul className="space-y-3 md:hidden">
+          {data.map((offer) => (
+            <li key={offer.jobOfferId}>
+              <Card className="p-4">
+                <p className="font-semibold">{offer.position}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{offer.companyName}</p>
+                <p className="mt-2 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">
+                  {offer.description}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {offer.skills.map((skill) => (
+                    <SkillChip key={skill} name={skill} />
+                  ))}
+                </div>
+                <Button
+                  variant="danger"
+                  className="mt-4 w-full"
+                  onClick={() => withdraw(offer.jobOfferId)}
+                  disabled={isWithdrawing}
+                >
+                  {t.withdraw}
+                </Button>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {!!data?.length && (
+        <Card className="hidden overflow-x-auto md:block">
           <table className="min-w-full text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
               {table.getHeaderGroups().map((headerGroup) => (
