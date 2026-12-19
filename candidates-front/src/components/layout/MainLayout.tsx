@@ -1,6 +1,6 @@
 import { Outlet, Navigate } from "@tanstack/react-router";
 import Header from "./Header";
-import { useUserFromToken } from "../../page/profile/useUserFromToken";
+import { useUserFromToken } from "../../hooks/useUserFromToken";
 
 export default function MainLayout() {
   const user = useUserFromToken();

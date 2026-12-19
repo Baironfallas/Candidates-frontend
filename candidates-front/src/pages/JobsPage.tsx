@@ -1,5 +1,5 @@
-import { useApply, useMatchingJobOffers } from "../../hooks/useJobOffers";
-import { JobCard } from "../../components/jobs/JobCard";
+import { useApply, useMatchingJobOffers } from "../hooks/useJobOffers";
+import { JobCard } from "../components/jobs/JobCard";
 
 export default function JobsPage() {
   const apply = useApply();

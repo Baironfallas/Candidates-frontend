@@ -1,25 +1,25 @@
 import { createRootRoute, createRoute } from "@tanstack/react-router";
 
-import { LoginForm } from "../components/auth/LoginForm";
-import { RegisterForm } from "../components/auth/RegisterForm";
+import LoginPage from "../pages/LoginPage";
+import RegisterPage from "../pages/RegisterPage";
 import MainLayout from "../components/layout/MainLayout";
 
-import JobApplicationsPage from "../page/JobApplicationsPage/JobApplicationsPage";
-import ProfilePage from "../page/profile/ProfilePage";
-import JobsPage from "../page/job/JobsPage";
+import JobApplicationsPage from "../pages/JobApplicationsPage";
+import ProfilePage from "../pages/ProfilePage";
+import JobsPage from "../pages/JobsPage";
 
 export const rootRoute = createRootRoute();
 
 const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: LoginForm,
+  component: LoginPage,
 });
 
 const registerRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/register",
-  component: RegisterForm,
+  component: RegisterPage,
 });
 
 const privateLayoutRoute = createRoute({

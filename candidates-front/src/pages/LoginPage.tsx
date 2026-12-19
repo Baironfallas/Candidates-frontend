@@ -1,9 +1,9 @@
 import { useForm } from "@tanstack/react-form";
-import { useLogin } from "./useLogin";
+import { useLogin } from "../hooks/useAuth";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "react-toastify";
 
-export function LoginForm() {
+export default function LoginPage() {
   const login = useLogin();
   const navigate = useNavigate();
 

@@ -1,4 +1,4 @@
-import { useMyApplications, useWithdraw } from "../../hooks/useJobOffers";
+import { useMyApplications, useWithdraw } from "../hooks/useJobOffers";
 import {
   useReactTable,
   getCoreRowModel,
@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-table";
 import { useMemo } from "react";
 import type { ReactNode } from "react";
-import type { JobOffer } from "../../types/jobOffer";
+import type { JobOffer } from "../types/jobOffer";
 
 export default function JobApplicationsPage() {
   const { data, isLoading, isError } = useMyApplications();

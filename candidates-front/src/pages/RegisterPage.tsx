@@ -1,8 +1,8 @@
 import { useForm } from "@tanstack/react-form";
-import { useRegister } from "./useRegister";
+import { useRegister } from "../hooks/useAuth";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "react-toastify";
-import { getErrorMessage } from "../../api/apiConfig";
+import { getErrorMessage } from "../api/apiConfig";
 
 const inputClass =
   "w-full px-4 py-3 border border-gray-300 rounded-lg bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all duration-200 ease-in-out";
@@ -15,7 +15,7 @@ function FieldError({ errors }: { errors: unknown[] }) {
   return <p className="text-xs text-red-600 mt-1">{errors.join(", ")}</p>;
 }
 
-export function RegisterForm() {
+export default function RegisterPage() {
   const register = useRegister();
   const navigate = useNavigate();
 

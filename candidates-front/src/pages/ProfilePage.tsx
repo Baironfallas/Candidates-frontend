@@ -1,5 +1,5 @@
-import SkillsCard from "../../components/skills/SkillsCard";
-import { useUserFromToken } from "./useUserFromToken";
+import SkillsCard from "../components/skills/SkillsCard";
+import { useUserFromToken } from "../hooks/useUserFromToken";
 
 export default function ProfilePage() {
   const user = useUserFromToken();
