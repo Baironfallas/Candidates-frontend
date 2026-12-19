@@ -1,20 +1,23 @@
-export type loginUser =  {
-  Email: string
-  Password: string
-}
+export type LoginRequest = {
+  email: string;
+  password: string;
+};
 
 export type LoginResponse = {
   token: string;
 };
 
-export type RegisterUser = {
-  Name: string
-  Surname: string
-  Email: string
-  password: string
-}
-
-export type RegisterResponse = {
-  message: string;
+export type RegisterRequest = {
+  name: string;
+  surname: string;
+  email: string;
+  password: string;
 };
 
+export type UserResponse = {
+  userId: number;
+  name: string;
+  surname: string;
+  email: string;
+  roleName: string;
+};

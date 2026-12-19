@@ -1,4 +1,4 @@
-import CardHabilities from "../../components/hability/CardHabilities";
+import SkillsCard from "../../components/skills/SkillsCard";
 import { useUserFromToken } from "./useUserFromToken";
 
 export default function ProfilePage() {
@@ -39,7 +39,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="w-full md:w-1/3 flex justify-center">
-        <CardHabilities />
+        <SkillsCard />
       </div>
     </div>
   );

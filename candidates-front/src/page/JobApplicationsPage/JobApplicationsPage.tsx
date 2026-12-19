@@ -1,5 +1,4 @@
-import { useUserFromToken } from "../profile/useUserFromToken";
-import { useUserJobOffers } from "../../hooks/useUserJobOffers";
+import { useMyApplications, useWithdraw } from "../../hooks/useJobOffers";
 import {
   useReactTable,
   getCoreRowModel,
@@ -8,20 +7,13 @@ import {
 } from "@tanstack/react-table";
 import { useMemo } from "react";
 import type { ReactNode } from "react";
-
-interface JobOfferTableRow {
-  jobOfferId: number;
-  position: string;
-  description: string;
-  companyName: string;
-  abilities: string[];
-}
+import type { JobOffer } from "../../types/jobOffer";
 
 export default function JobApplicationsPage() {
-  const user = useUserFromToken();
-  const { data, isLoading, isError } = useUserJobOffers(user?.userId ?? 0);
+  const { data, isLoading, isError } = useMyApplications();
+  const { mutate: withdraw, isPending: isWithdrawing } = useWithdraw();
 
-  const columns: ColumnDef<JobOfferTableRow>[] = useMemo(
+  const columns: ColumnDef<JobOffer>[] = useMemo(
     () => [
       {
         header: "Empresa",
@@ -42,14 +34,14 @@ export default function JobApplicationsPage() {
       },
       {
         header: "Habilidades",
-        accessorKey: "abilities",
+        accessorKey: "skills",
         cell: (info): ReactNode => {
           const skills = info.getValue() as string[];
           return (
             <div className="flex flex-wrap gap-2">
-              {skills.map((skill, idx) => (
+              {skills.map((skill) => (
                 <span
-                  key={idx}
+                  key={skill}
                   className="px-2 py-1 text-xs border border-pink-500 text-pink-600 rounded-full bg-pink-50"
                 >
                   {skill}
@@ -59,8 +51,21 @@ export default function JobApplicationsPage() {
           );
         },
       },
+      {
+        header: "",
+        id: "actions",
+        cell: ({ row }): ReactNode => (
+          <button
+            onClick={() => withdraw(row.original.jobOfferId)}
+            disabled={isWithdrawing}
+            className="text-sm text-red-600 border border-red-500 px-3 py-1 rounded-lg hover:bg-red-50 transition disabled:opacity-50"
+          >
+            Retirar
+          </button>
+        ),
+      },
     ],
-    []
+    [withdraw, isWithdrawing]
   );
 
   const table = useReactTable({
@@ -69,12 +74,17 @@ export default function JobApplicationsPage() {
     getCoreRowModel: getCoreRowModel(),
   });
 
-  if (!user) return <p className="text-center text-red-500">No autorizado</p>;
   if (isLoading)
     return <p className="text-center">Cargando postulaciones...</p>;
   if (isError)
     return (
       <p className="text-center text-red-500">Error al cargar postulaciones</p>
+    );
+  if (!data?.length)
+    return (
+      <p className="text-center text-gray-600">
+        Todavía no te has postulado a ninguna oferta.
+      </p>
     );
 
   return (

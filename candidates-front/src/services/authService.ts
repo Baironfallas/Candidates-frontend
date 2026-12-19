@@ -1,31 +1,23 @@
-
-import api from "../api/apiConfig";
-import type { loginUser, RegisterResponse, RegisterUser } from "../types/auth";
+import api, { getErrorMessage } from "../api/apiConfig";
+import type { LoginRequest, LoginResponse, RegisterRequest, UserResponse } from "../types/auth";
 
 export const authService = {
-  login: async (data: loginUser) => {
+  login: async (data: LoginRequest): Promise<LoginResponse> => {
     try {
-      const response = await api.post("/Auth/login", data);
-      console.log("RESPUESTA DEL LOGIN", response.data);
-
-      const token = response.data.token;
-
-      if (token) {
-        console.log("GUARDANDO TOKEN:", token);
-        localStorage.setItem("token", token);
-      } else {
-        console.warn("No se encontró el token en la respuesta");
-      }
-
+      const response = await api.post<LoginResponse>("/Auth/login", data);
+      localStorage.setItem("token", response.data.token);
       return response.data;
     } catch (error) {
-      console.error("Error al hacer login:", error);
-      throw new Error("Error al iniciar sesión");
+      throw new Error(getErrorMessage(error, "No se pudo iniciar sesión"));
     }
   },
-};
 
-export const register = async (data: RegisterUser): Promise<RegisterResponse> => {
-  const response = await api.post("/User/Add", data); 
-  return response.data;
+  logout: () => {
+    localStorage.removeItem("token");
+  },
+
+  register: async (data: RegisterRequest): Promise<UserResponse> => {
+    const response = await api.post<UserResponse>("/Users", data);
+    return response.data;
+  },
 };

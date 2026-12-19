@@ -1,6 +1,7 @@
 import { useForm } from "@tanstack/react-form";
 import { useLogin } from "./useLogin";
 import { useNavigate } from "@tanstack/react-router";
+import { toast } from "react-toastify";
 
 export function LoginForm() {
   const login = useLogin();
@@ -8,19 +9,15 @@ export function LoginForm() {
 
   const form = useForm({
     defaultValues: {
-      Email: "",
-      Password: "",
+      email: "",
+      password: "",
     },
     onSubmit: async ({ value }) => {
       try {
         await login.mutateAsync(value);
         navigate({ to: "/app/profile" });
       } catch (err) {
-        if (err instanceof Error) {
-          alert(err.message);
-        } else {
-          alert("Ocurrió un error desconocido");
-        }
+        toast.error(err instanceof Error ? err.message : "Ocurrió un error desconocido");
       }
     },
   });
@@ -32,7 +29,7 @@ export function LoginForm() {
           <div className="flex flex-col items-center">
             <img
               src="/zorroLogo.jpg"
-              alt="Lotus Logo"
+              alt="Lotus logo"
               className="w-24 h-24 object-contain mb-3 rounded-full"
             />
             <h2 className="text-xl font-semibold text-gray-800 mb-1 text-center">
@@ -50,10 +47,12 @@ export function LoginForm() {
             }}
             className="space-y-4"
           >
-            <form.Field name="Email">
+            <form.Field name="email">
               {(field) => (
                 <input
-                  type="text"
+                  type="email"
+                  required
+                  autoComplete="email"
                   placeholder="Email"
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
@@ -63,10 +62,12 @@ export function LoginForm() {
               )}
             </form.Field>
 
-            <form.Field name="Password">
+            <form.Field name="password">
               {(field) => (
                 <input
                   type="password"
+                  required
+                  autoComplete="current-password"
                   placeholder="Password"
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
@@ -79,14 +80,10 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={login.isPending}
-              className="w-full py-2 text-sm font-bold text-white rounded-lg bg-gradient-to-r from-orange-400 to-pink-600 hover:opacity-90 transition"
+              className="w-full py-2 text-sm font-bold text-white rounded-lg bg-gradient-to-r from-orange-400 to-pink-600 hover:opacity-90 transition disabled:opacity-50"
             >
               {login.isPending ? "Ingresando..." : "LOG IN"}
             </button>
-
-            <p className="text-xs text-center text-gray-600 hover:underline cursor-pointer">
-              Forgot password?
-            </p>
 
             <div className="text-center mt-2 text-sm">
               <span className="text-gray-600 mr-1">Don't have an account?</span>

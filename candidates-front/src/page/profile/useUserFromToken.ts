@@ -1,10 +1,10 @@
-import { jwtDecode } from "jwt-decode"; 
+import { jwtDecode } from "jwt-decode";
 
 type DecodedToken = {
-  userId: string; 
   name: string;
   surname: string;
   email: string;
+  exp?: number;
 };
 
 export function useUserFromToken() {
@@ -13,8 +13,9 @@ export function useUserFromToken() {
 
   try {
     const decoded = jwtDecode<DecodedToken>(token);
+    if (decoded.exp && decoded.exp * 1000 < Date.now()) return null;
+
     return {
-      userId: Number(decoded.userId),
       name: decoded.name,
       surname: decoded.surname,
       email: decoded.email,
@@ -23,5 +24,3 @@ export function useUserFromToken() {
     return null;
   }
 }
-
-

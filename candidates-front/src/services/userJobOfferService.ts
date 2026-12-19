@@ -1,11 +1,22 @@
-
 import api from "../api/apiConfig";
-import type { UserJobOffer } from "../types/UserJobOffer";
-
+import type { JobOffer } from "../types/jobOffer";
 
 export const userJobOfferService = {
-  getByUser: async (userId: number): Promise<UserJobOffer[]> => {
-    const response = await api.get(`/UserJobOffer/${userId}`);
+  getMyApplications: async (): Promise<JobOffer[]> => {
+    const response = await api.get<JobOffer[]>("/UserJobOffers");
     return response.data;
+  },
+
+  getMatching: async (): Promise<JobOffer[]> => {
+    const response = await api.get<JobOffer[]>("/UserJobOffers/matching-skills");
+    return response.data;
+  },
+
+  apply: async (jobOfferId: number) => {
+    await api.post(`/UserJobOffers/${jobOfferId}`);
+  },
+
+  withdraw: async (jobOfferId: number) => {
+    await api.delete(`/UserJobOffers/${jobOfferId}`);
   },
 };

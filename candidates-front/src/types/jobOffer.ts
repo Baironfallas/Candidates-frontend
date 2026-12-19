@@ -3,5 +3,5 @@ export type JobOffer = {
   position: string;
   description: string;
   companyName: string;
-  abilities: string[];
+  skills: string[];
 };

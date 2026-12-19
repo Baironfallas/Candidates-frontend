@@ -1,8 +1,19 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { authService } from "../../services/authService";
 
 export default function Header() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  const logout = () => {
+    authService.logout();
+    queryClient.clear();
+    navigate({ to: "/", replace: true });
+  };
+
   return (
-    <header className="bg-gradient-to-r from-orange-500 to-pink-600 text-white px-6 py-4 shadow flex items-center justify-between">
+    <header className="bg-gradient-to-r from-orange-500 to-pink-600 text-white px-6 py-4 shadow flex flex-wrap gap-4 items-center justify-between">
       <div className="flex items-center gap-3">
         <img
           src="/zorroLogo.jpg"
@@ -12,10 +23,16 @@ export default function Header() {
         <span className="text-xl font-bold">Lotus</span>
       </div>
 
-      <nav className="flex gap-4 flex-wrap justify-center">
+      <nav className="flex gap-4 flex-wrap justify-center items-center">
         <NavButton to="/app/profile" text="Mi perfil" />
         <NavButton to="/app/jobs" text="Ver Ofertas" />
         <NavButton to="/app/applications" text="Ver mis postulaciones" />
+        <button
+          onClick={logout}
+          className="border border-white px-4 py-2 rounded-md font-semibold transition hover:bg-white hover:text-pink-600"
+        >
+          Cerrar sesión
+        </button>
       </nav>
     </header>
   );
