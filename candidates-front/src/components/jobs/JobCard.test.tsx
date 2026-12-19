@@ -36,4 +36,11 @@ describe("JobCard", () => {
     const button = screen.getByRole("button", { name: "Aplicando..." }) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
   });
+
+  it("shows the applied state instead of the apply button", () => {
+    render(<JobCard offer={offer} onApply={() => {}} isApplied />);
+
+    expect(screen.getByText("Postulado")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Aplicar" })).toBeNull();
+  });
 });
